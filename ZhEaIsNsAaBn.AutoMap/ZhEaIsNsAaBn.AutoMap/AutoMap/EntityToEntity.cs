@@ -11,7 +11,7 @@ namespace ZhEaIsNsAaBn.Extensions
     public partial class AutoMap
     {
 
-        public TEntitySecond AutoMapEntityToEntity<TEntityFirst, TEntitySecond>(TEntityFirst entity,
+        public TEntitySecond EntityToEntity<TEntityFirst, TEntitySecond>(TEntityFirst entity,
                       Dictionary<string, string> dictionaryTEntityFirst = null,
                       Dictionary<string, string> dictionaryTEntitySecond = null)
             where TEntityFirst : class, new()

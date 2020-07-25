@@ -9,7 +9,7 @@ namespace ZhEaIsNsAaBn.Extensions
 
     public partial class AutoMap
     {
-        public T AutoMapDataRow<T>( DataRow row, Dictionary<string, string> propertiesDictionary = null) where T : class, new()
+        public T DataRow<T>( DataRow row, Dictionary<string, string> propertiesDictionary = null) where T : class, new()
         {
             T MyTEntity = new T();
             foreach (DataColumn column in row.Table.Columns)

@@ -10,7 +10,7 @@ namespace ZhEaIsNsAaBn.Extensions
 
     public partial class AutoMap
     {
-        public IEnumerable<TEntitySecond> AutoMapListEntityToEntity<TEntityFirst, TEntitySecond>(IEnumerable<TEntityFirst> entityFirstsList)
+        public IEnumerable<TEntitySecond> ListEntityToEntity<TEntityFirst, TEntitySecond>(IEnumerable<TEntityFirst> entityFirstsList)
             where TEntityFirst : class, new()
             where TEntitySecond : class, new()
         {

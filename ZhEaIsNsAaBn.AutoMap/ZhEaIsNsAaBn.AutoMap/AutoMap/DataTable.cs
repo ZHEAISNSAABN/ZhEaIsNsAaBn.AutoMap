@@ -12,7 +12,7 @@ namespace ZhEaIsNsAaBn.Extensions
     public partial class AutoMap
     {
 
-        public IEnumerable<T> AutoMapDataTable<T>(DataTable table) where T : class, new()
+        public IEnumerable<T> DataTable<T>(DataTable table) where T : class, new()
         {
             List<T> Rows = new List<T>();
             var propertiesDictionary = typeof(T).GetProperties().ToDictionary(

@@ -11,7 +11,7 @@ namespace ZhEaIsNsAaBn.Extensions
 
     public partial class AutoMap
     {
-        public IEnumerable<T> AutoMapDataReader<T>(IDataReader reader, T generator) where T : class
+        public IEnumerable<T> DataReader<T>(IDataReader reader, T generator) where T : class
         {
             List<T> Rows = new List<T>();
             var dictionary = typeof(T).GetProperties().ToDictionary(
