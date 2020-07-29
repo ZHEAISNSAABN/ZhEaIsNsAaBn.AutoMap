@@ -13,21 +13,27 @@ namespace ZhEaIsNsAaBn.Extensions
 
         public TEntitySecond EntityToEntity<TEntityFirst, TEntitySecond>(TEntityFirst entity,
                       Dictionary<string, string> dictionaryTEntityFirst = null,
-                      Dictionary<string, string> dictionaryTEntitySecond = null)
+                      Dictionary<string, string> dictionaryTEntitySecond = null,
+                      Func<TEntityFirst, TEntitySecond, object[], TEntitySecond> overrideFunc = null,
+                        params object[] paramsObject)
             where TEntityFirst : class, new()
             where TEntitySecond : class, new()
         {
             if (dictionaryTEntityFirst == null)
                 dictionaryTEntityFirst = typeof(TEntityFirst).GetProperties().ToDictionary(
-                                                field => (field.GetCustomAttribute<ColumnAttribute>() != null) ?
-                                                                    field.GetCustomAttribute<ColumnAttribute>().Name :
-                                                                    field.Name, field => field.Name);
+                                                field => (field.GetCustomAttribute<AutoMapAttribute>() != null) ?
+                                                             field.GetCustomAttribute<AutoMapAttribute>().Name : 
+                                                             (field.GetCustomAttribute<ColumnAttribute>() != null) ?
+                                                             field.GetCustomAttribute<ColumnAttribute>().Name :
+                                                                field.Name, field => field.Name);
 
             if (dictionaryTEntitySecond == null)
                 dictionaryTEntitySecond = typeof(TEntitySecond).GetProperties().ToDictionary(
-                                            field => (field.GetCustomAttribute<ColumnAttribute>() != null) ?
-                                                                field.GetCustomAttribute<ColumnAttribute>().Name :
-                                                                field.Name, field => field.Name);
+                                            field => (field.GetCustomAttribute<AutoMapAttribute>() != null) ?
+                                                         field.GetCustomAttribute<AutoMapAttribute>().Name :
+                                                         (field.GetCustomAttribute<ColumnAttribute>() != null) ?
+                                                             field.GetCustomAttribute<ColumnAttribute>().Name :
+                                                             field.Name, field => field.Name);
 
 
             TEntitySecond tempObj = (TEntitySecond)Activator.CreateInstance(typeof(TEntitySecond));
@@ -55,6 +61,9 @@ namespace ZhEaIsNsAaBn.Extensions
                     }
                 }
             }
+
+            if (overrideFunc != null)
+                tempObj = overrideFunc(entity, tempObj, paramsObject);
 
             return tempObj;
         }

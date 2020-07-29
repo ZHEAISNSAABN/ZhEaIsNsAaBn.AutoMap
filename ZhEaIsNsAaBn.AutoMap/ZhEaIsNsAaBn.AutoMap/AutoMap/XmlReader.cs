@@ -15,9 +15,11 @@ namespace ZhEaIsNsAaBn.Extensions
         {
             List<T> Rows = new List<T>();
             var dictionary = typeof(T).GetProperties().ToDictionary(
-                field => (field.GetCustomAttribute<ColumnAttribute>() != null) ?
-                             field.GetCustomAttribute<ColumnAttribute>().Name :
-                             field.Name, field => field.Name);
+                field => (field.GetCustomAttribute<AutoMapAttribute>() != null) ?
+                             field.GetCustomAttribute<AutoMapAttribute>().Name :
+                             (field.GetCustomAttribute<ColumnAttribute>() != null) ?
+                                 field.GetCustomAttribute<ColumnAttribute>().Name :
+                                 field.Name, field => field.Name);
             T MyEntity = (T)Activator.CreateInstance(typeof(T));
             var list = new List<T>();
             reader.Read();
