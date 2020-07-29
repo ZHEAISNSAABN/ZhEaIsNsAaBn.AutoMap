@@ -29,7 +29,7 @@ namespace ZhEaIsNsAaBn.Extensions
             List<TEntitySecond> entitySecondsList = new List<TEntitySecond>();
             foreach (var item in entityFirstsList)
             {
-                var NewItem = AutoMapEntityToEntity<TEntityFirst, TEntitySecond>(item);
+                var NewItem = EntityToEntity<TEntityFirst, TEntitySecond>(item);
                 if (NewItem != null)
                 {
                     entitySecondsList.Add(NewItem);

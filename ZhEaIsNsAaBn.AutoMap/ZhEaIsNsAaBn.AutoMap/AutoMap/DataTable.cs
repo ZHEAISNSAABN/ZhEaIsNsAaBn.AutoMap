@@ -23,7 +23,7 @@ namespace ZhEaIsNsAaBn.Extensions
 
             foreach (DataRow row in table.Rows)
             {
-                Rows.Add(AutoMapDataRow<T>(row, propertiesDictionary));
+                Rows.Add(DataRow<T>(row, propertiesDictionary));
             }
 
             return Rows;
